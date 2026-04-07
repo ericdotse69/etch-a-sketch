@@ -4,24 +4,50 @@ function createGrid(size) {
     // 1. Clear any existing pixels
     container.innerHTML = ''; 
 
-    // 2. Loop to create size * size squares
-    for (let i = 0; i < (size * size); i++) {
+   for (let i = 0; i < (size * size); i++) {
         const square = document.createElement('div');
         square.classList.add('grid-square');
+        
+        // --- NEW: 1. Initialize the pixel's memory to 0 passes ---
+        square.dataset.passes = 0;
 
-        // 3. Set the width/height so they fit perfectly in the 600px container
         const squareSize = 600 / size;
         square.style.width = `${squareSize}px`;
         square.style.height = `${squareSize}px`;
 
-        // 4. Add the "Hover" effect (The Drawing Logic)
+        // Add the "Hover" effect
         square.addEventListener('mouseover', () => {
-            square.style.backgroundColor = 'var(--neon-green)';
-            square.style.boxShadow = '0 0 8px var(--neon-green)';
+            
+            // --- NEW: 2. Read memory, add 1, and save it back (max 10) ---
+            let currentPasses = Number(square.dataset.passes);
+            if (currentPasses < 10) {
+                currentPasses++;
+                square.dataset.passes = currentPasses;
+            }
+
+            // --- NEW: 3. Calculate the brightness (1 pass = 0.1, 10 passes = 1.0) ---
+            const currentOpacity = currentPasses * 0.1;
+
+            const newColor = getRandomColor(); 
+            
+            // Apply color, shadow, AND the new opacity
+            square.style.backgroundColor = newColor;
+            square.style.boxShadow = `0 0 8px ${newColor}`;
+            square.style.opacity = currentOpacity; 
         });
 
         container.appendChild(square);
     }
+}
+
+function getRandomColor() {
+    // Math.random() picks a decimal. Math.floor rounds it down. 
+    // * 256 ensures we get a number from 0 to 255.
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    
+    return `rgb(${r}, ${g}, ${b})`;
 }
 
 // Initialize a 16x16 grid on load
