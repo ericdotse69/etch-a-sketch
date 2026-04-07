@@ -1,0 +1,29 @@
+:root {
+    --neon-green: #00ff00;
+    --dark-bg: #050505;
+}
+
+body {
+    background-color: #000;
+    color: var(--neon-green);
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#grid-container {
+    width: 600px; /* Fixed size */
+    height: 600px;
+    background-color: var(--dark-bg);
+    border: 2px solid var(--neon-green);
+    display: flex;
+    flex-wrap: wrap; /* This allows the divs to move to the next row */
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+}
+
+.grid-square {
+    box-sizing: border-box; /* Crucial: includes borders in the width calculation */
+    border: 0.1px solid rgba(0, 255, 0, 0.1); 
+}
